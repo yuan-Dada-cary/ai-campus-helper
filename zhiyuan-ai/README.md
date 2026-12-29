@@ -178,11 +178,4 @@ git remote add origin https://github.com/你的用户名/你的仓库名.git
 git push -u origin main
 ```
 
-提交前检查清单：
-
-- [x] 修改 README 顶部的姓名与学号占位符。
-- [x] 仓库设为 **Public**（或按教师要求设置），确保评阅期间老师无权限障碍即可访问。
-- [x] 自行补充 2～3 轮你在 WorkBuddy 中的**真实后续修改对话**并截图，放入 `screenshots/` 或报告附录（切勿把整理复现提示词当作逐字聊天记录截图）。
-- [x] 课程设计 Word 报告按老师提供的《课程设计模板》排版，正文不少于 4000 字，三线表、300dpi 以上图片、参考文献 ≥10 篇、文末附 AI 使用声明，文件命名为 `学号_姓名_课程设计题目.docx`。
-
 > 本项目 `screenshots/` 中的桌面端截图均为 1500×1050 像素且已写入 300 DPI 元数据，可直接插入报告；完整的 Edge 浏览器 17 项端到端验收记录见 `docs/BROWSER_VERIFICATION.json` 与 `docs/TEST_REPORT.md`。
