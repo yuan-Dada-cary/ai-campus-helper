@@ -1,0 +1,43 @@
+# ---- 依赖与包管理 ----
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json.bak
+
+# ---- Python（本地静态服务器 / 脚本）----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# ---- 操作系统 ----
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ---- 编辑器 / IDE ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---- 构建与测试产物（本地生成，不入库）----
+coverage/
+*.lcov
+.lighthouseci/
+playwright-report/
+test-results/
+
+# ---- 临时与日志 ----
+*.log
+tmp/
+temp/
+*.tmp
+*.bak
