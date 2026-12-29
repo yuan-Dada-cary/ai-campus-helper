@@ -1,0 +1,97 @@
+{
+  "timestamp": "2026-12-24T10:50:10.757Z",
+  "browser": "Microsoft Edge Headless (Chromium)",
+  "viewportDesktop": "1500x1050",
+  "viewportMobile": "390x844",
+  "passed": 17,
+  "total": 17,
+  "results": [
+    {
+      "name": "首页正常渲染且包含核心标题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "全局搜索弹窗返回讲义/题目结果",
+      "ok": true,
+      "detail": "命中 5 项"
+    },
+    {
+      "name": "问答返回真实引用与右侧证据卡",
+      "ok": true,
+      "detail": "证据卡 4 条"
+    },
+    {
+      "name": "聊天界面越界问题触发拒答",
+      "ok": true,
+      "detail": "我在当前已启用的知识库中没有找到足够可靠的依据来回答“红烧肉怎么做才好吃？”。\n为避免编造"
+    },
+    {
+      "name": "交卷后生成成绩报告、错题与真实画像",
+      "ok": true,
+      "detail": "错题收录 3 道"
+    },
+    {
+      "name": "粘贴添加资料后立即可检索引用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "自定义资料删除后索引同步移除",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "网页端在线运行 20 项测试达到 100%",
+      "ok": true,
+      "detail": "{\"pass\":20,\"fail\":0,\"failedRows\":[]}"
+    },
+    {
+      "name": "刷新后错题与测评记录仍持久化保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "深色主题切换生效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "移动端 390px 视图 dashboard 无横向溢出",
+      "ok": true,
+      "detail": "超出 0px"
+    },
+    {
+      "name": "移动端 390px 视图 chat 无横向溢出",
+      "ok": true,
+      "detail": "超出 0px"
+    },
+    {
+      "name": "移动端 390px 视图 quiz 无横向溢出",
+      "ok": true,
+      "detail": "超出 0px"
+    },
+    {
+      "name": "移动端 390px 视图 sources 无横向溢出",
+      "ok": true,
+      "detail": "超出 0px"
+    },
+    {
+      "name": "移动端 390px 视图 archive 无横向溢出",
+      "ok": true,
+      "detail": "超出 0px"
+    },
+    {
+      "name": "页面运行期间无未捕获 JS 异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "浏览器控制台无 error 日志",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "uncaughtErrors": [],
+  "consoleErrors": []
+}

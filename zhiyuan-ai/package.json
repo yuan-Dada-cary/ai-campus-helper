@@ -1,0 +1,16 @@
+{
+  "name": "zhiyuan-study-lab",
+  "version": "1.0.0",
+  "description": "知源智学——基于检索增强与自适应测评的《人工智能导论》课程学习助手",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/engine.test.js",
+    "eval": "node tests/evaluation.js",
+    "start": "python -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["ai-education", "rag", "bm25", "quiz", "vanilla-javascript"],
+  "license": "MIT"
+}

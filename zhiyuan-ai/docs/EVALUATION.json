@@ -1,0 +1,208 @@
+{
+  "generatedAt": "2026-12-24T10:50:01.468Z",
+  "positiveSamples": 24,
+  "negativeSamples": 10,
+  "categoryTop1Accuracy": 100,
+  "categoryTop3Recall": 100,
+  "answerableCoverage": 100,
+  "outOfScopeRefusalRate": 100,
+  "avgRetrievalToAnswerMs": 0.37,
+  "top1Hits": 24,
+  "top3Hits": 24,
+  "groundedCount": 24,
+  "refusedNegatives": 10,
+  "details": [
+    {
+      "query": "人工智能和图灵测试是什么关系？",
+      "expected": "basics",
+      "top1Category": "basics",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "符号主义和连接主义有什么区别",
+      "expected": "basics",
+      "top1Category": "basics",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "A* 算法为什么能最优",
+      "expected": "basics",
+      "top1Category": "basics",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "模型背下了训练题但新题不会做怎么办",
+      "expected": "ml",
+      "top1Category": "ml",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "L1 正则和 L2 正则有什么不同",
+      "expected": "ml",
+      "top1Category": "ml",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "交叉验证时怎样避免数据泄漏",
+      "expected": "ml",
+      "top1Category": "ml",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "反向传播为什么是链式法则",
+      "expected": "dl",
+      "top1Category": "dl",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "为什么多层网络不能只用线性激活",
+      "expected": "dl",
+      "top1Category": "dl",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "自注意力 Q K V 的公式与含义",
+      "expected": "dl",
+      "top1Category": "dl",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "TF-IDF 如何降低常见词的权重",
+      "expected": "nlp",
+      "top1Category": "nlp",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "One-Hot 为什么无法表达语义相似",
+      "expected": "nlp",
+      "top1Category": "nlp",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "BLEU 与 ROUGE 指标有什么局限",
+      "expected": "nlp",
+      "top1Category": "nlp",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "目标检测和语义分割有什么不同",
+      "expected": "cv",
+      "top1Category": "cv",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "NMS 非极大值抑制解决什么问题",
+      "expected": "cv",
+      "top1Category": "cv",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "IoU 和 mAP 是怎么评价的",
+      "expected": "cv",
+      "top1Category": "cv",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "预训练、SFT 和 RLHF 三个阶段做什么",
+      "expected": "llm",
+      "top1Category": "llm",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "大模型幻觉怎么通过 RAG 减少",
+      "expected": "llm",
+      "top1Category": "llm",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "温度参数对生成随机性有什么影响",
+      "expected": "llm",
+      "top1Category": "llm",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "历史数据里的性别歧视会导致算法偏见吗",
+      "expected": "ethics",
+      "top1Category": "ethics",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "个人身份证号能直接发给公网模型吗",
+      "expected": "ethics",
+      "top1Category": "ethics",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "课程设计 AI 使用声明写哪些内容",
+      "expected": "ethics",
+      "top1Category": "ethics",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "为什么癌症筛查更重视召回率",
+      "expected": "eval",
+      "top1Category": "eval",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "不平衡数据只看准确率有什么问题",
+      "expected": "eval",
+      "top1Category": "eval",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    },
+    {
+      "query": "推荐系统冷启动分哪几类",
+      "expected": "eval",
+      "top1Category": "eval",
+      "top1Hit": true,
+      "top3Hit": true,
+      "grounded": true
+    }
+  ]
+}

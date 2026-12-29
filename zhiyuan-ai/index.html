@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="知源智学——基于检索增强与自适应测评的《人工智能导论》课程学习助手。离线可运行、回答有出处、测评有反馈。">
+  <title>知源智学 · AI 课程知识库与自适应学习助手</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23176b5b'/%3E%3Cpath d='M18 22c10-6 20-6 28 0v24c-8-5-18-5-28 0V22zm14-3v24' stroke='white' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <div class="app-shell">
+    <!-- 左侧导航 -->
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><rect x="2" y="2" width="44" height="44" rx="13" fill="#176B5B"/><path d="M13 16c7-4 14-4 22 0v19c-8-4-15-4-22 0V16Z" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 14v19" stroke="#BCE8D8" stroke-width="2.2" stroke-linecap="round"/><circle cx="35" cy="12" r="5" fill="#F0A45B" stroke="#176B5B" stroke-width="2"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">知源智学</div>
+          <div class="brand-sub">ZhiYuan Study Lab</div>
+        </div>
+        <button class="icon-btn mobile-only sidebar-close" id="closeSidebar" aria-label="关闭菜单" data-icon="x"></button>
+      </div>
+
+      <div class="course-pill">
+        <div class="course-pill-label"><span class="status-dot"></span>当前学习空间</div>
+        <div class="course-pill-title">《人工智能导论》</div>
+        <div class="course-pill-meta">18 篇讲义 · 8 大知识模块</div>
+      </div>
+
+      <nav class="nav-list">
+        <div class="nav-group-label">学习空间</div>
+        <button class="nav-item active" data-view="dashboard"><span data-icon="home"></span><span>学习工作台</span></button>
+        <button class="nav-item" data-view="chat"><span data-icon="message-square"></span><span>知识库问答</span><span class="nav-badge">RAG</span></button>
+        <button class="nav-item" data-view="quiz"><span data-icon="clipboard-check"></span><span>智能测评</span><span class="nav-count" id="wrongNavCount" hidden>0</span></button>
+        <button class="nav-item" data-view="profile"><span data-icon="radar"></span><span>学习画像</span></button>
+        <div class="nav-group-label mt-18">知识与档案</div>
+        <button class="nav-item" data-view="sources"><span data-icon="database"></span><span>资料管理</span></button>
+        <button class="nav-item" data-view="archive"><span data-icon="code-branch"></span><span>AI 协作与测试</span><span class="nav-badge warm">课程</span></button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">
+          <span class="mini-orb"></span>
+          <span>本地智能引擎</span>
+        </div>
+        <p>无需 API Key，检索、溯源、组卷与批改全部离线运行。</p>
+        <div class="engine-row">
+          <span id="engineLabelSide">混合检索 BM25</span>
+          <button class="link-btn" data-open-settings="true">接入大模型</button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="avatar" id="userAvatar">同</div>
+        <div class="user-meta">
+          <strong id="userNameSide">同学</strong>
+          <span>课程学习者</span>
+        </div>
+        <button class="icon-btn" data-open-settings="true" aria-label="个人与模型设置" data-icon="settings"></button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <!-- 右侧主区域 -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-trigger" id="openSidebar" aria-label="打开菜单" data-icon="menu"></button>
+          <div class="breadcrumb">
+            <span>人工智能导论</span>
+            <span class="breadcrumb-sep">/</span>
+            <strong id="currentPageTitle">学习工作台</strong>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="search-trigger" id="globalSearchBtn" aria-label="全局搜索">
+            <span data-icon="search"></span>
+            <span class="search-placeholder">搜索讲义、概念或题目…</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button class="engine-pill" id="enginePill" data-open-settings="true" title="查看或切换 AI 引擎">
+            <span class="engine-dot"></span>
+            <span id="engineLabelTop">离线智能引擎</span>
+            <span data-icon="chevron-down" class="xs-icon"></span>
+          </button>
+          <button class="icon-btn" id="themeToggle" aria-label="切换深色/浅色主题" data-icon="moon"></button>
+          <button class="btn btn-primary btn-sm hide-mobile" id="topQuickAsk" data-icon-before="sparkles">快速提问</button>
+        </div>
+      </header>
+
+      <main id="main-content" tabindex="-1">
+        <!-- 1. 学习工作台 -->
+        <section class="view active" id="view-dashboard" aria-labelledby="dashboard-heading">
+          <div id="dashboardContent"></div>
+        </section>
+
+        <!-- 2. 知识库问答 -->
+        <section class="view" id="view-chat" aria-labelledby="chat-heading">
+          <div class="chat-layout">
+            <div class="chat-main card-flat">
+              <div class="chat-header">
+                <div>
+                  <div class="eyebrow"><span class="status-dot"></span> Grounded Q&A · 检索增强问答</div>
+                  <h2 id="chat-heading">知识库溯源问答</h2>
+                  <p class="muted-sm">每句话尽量有据可查：检索讲义 → 证据约束 → 带引用回答 → 不足拒答。</p>
+                </div>
+                <div class="chat-header-actions">
+                  <label class="switch-label" title="证据分数低时明确拒答，而不是自由发挥">
+                    <input type="checkbox" id="strictModeToggle" checked>
+                    <span class="switch-ui"></span>
+                    <span>严格溯源</span>
+                  </label>
+                  <button class="btn btn-ghost btn-sm" id="clearChatBtn" data-icon-before="rotate-ccw">清空对话</button>
+                </div>
+              </div>
+
+              <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+              <div class="composer-wrap">
+                <div class="quick-chips" id="chatQuickChips"></div>
+                <form class="composer" id="chatForm">
+                  <textarea id="chatInput" rows="1" maxlength="600" placeholder="输入课程问题，例如：什么是 RAG？它和直接让大模型回答有什么区别？" aria-label="输入课程问题"></textarea>
+                  <div class="composer-bottom">
+                    <div class="composer-tools">
+                      <button type="button" class="chip-btn" id="attachSourceBtn" data-icon-before="paperclip">上传补充资料</button>
+                      <span class="composer-hint">Enter 发送 · Shift + Enter 换行</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary send-btn" id="sendChatBtn">
+                      <span>发送</span><span data-icon="arrow-up"></span>
+                    </button>
+                  </div>
+                </form>
+                <div class="ai-disclaimer">AI 生成内容仅供学习参考，关键结论请点击引用编号核对原文；请勿输入个人敏感信息。</div>
+              </div>
+            </div>
+
+            <aside class="evidence-panel" id="evidencePanel" aria-label="检索证据链">
+              <div class="evidence-head">
+                <div>
+                  <div class="eyebrow">Evidence Trace</div>
+                  <h3>实时检索证据链</h3>
+                </div>
+                <span class="pill pill-soft" id="evidenceLatency">待提问</span>
+              </div>
+              <div id="evidenceContent"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 3. 智能测评 -->
+        <section class="view" id="view-quiz" aria-labelledby="quiz-heading">
+          <div id="quizContent"></div>
+        </section>
+
+        <!-- 4. 学习画像 -->
+        <section class="view" id="view-profile" aria-labelledby="profile-heading">
+          <div id="profileContent"></div>
+        </section>
+
+        <!-- 5. 资料管理 -->
+        <section class="view" id="view-sources" aria-labelledby="sources-heading">
+          <div id="sourcesContent"></div>
+        </section>
+
+        <!-- 6. AI 协作与测试档案 -->
+        <section class="view" id="view-archive" aria-labelledby="archive-heading">
+          <div id="archiveContent"></div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>知源智学 · 《人工智能导论》课程设计原型</span>
+        <span>本地优先 · 检索可溯源 · 数据存于浏览器 localStorage</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- 通用弹窗 -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">标题</h3>
+        <button class="icon-btn" id="closeModalBtn" aria-label="关闭弹窗" data-icon="x"></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <input type="file" id="fileInput" accept=".txt,.md,.markdown,.json,.csv,text/plain" multiple hidden>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
