@@ -25,6 +25,7 @@
       userName: '同学',
       theme: 'light',
       strictMode: true,
+      guidedMode: false,
       chunkSize: 460,
       customDocs: [],
       disabledBuiltinIds: [],
@@ -858,6 +859,8 @@
       toggleDoc(t.getAttribute('data-doc-toggle'), t.checked); renderCurrent(); toast(t.checked ? '该资料已启用并加入检索。' : '该资料已停用，检索时不再引用。');
     } else if (t.matches('[data-modal-doc-toggle]')) {
       toggleDoc(t.getAttribute('data-modal-doc-toggle'), t.checked); toast(t.checked ? '已启用该讲义。' : '已停用该讲义。');
+    } else if (t.id === 'guidedModeToggle') {
+      state.guidedMode = t.checked; saveState(); renderCurrent({ scroll: false }); toast(t.checked ? '启发式引导已开启：先给思考线索与提问，参考解析默认折叠。' : '已切换回直接溯源答疑模式。');
     } else if (t.id === 'strictModeToggle') {
       state.strictMode = t.checked; saveState(); toast(t.checked ? '严格溯源已开启：证据不足将拒答。' : '已开启宽松检索：阈值降低，仍展示真实检索证据。');
     } else if (t.id === 'sourceCatFilter') {

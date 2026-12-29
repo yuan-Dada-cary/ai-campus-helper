@@ -301,9 +301,12 @@
     }
     const r = m.result;
     if (!r) return '';
+    const guidedBox = state.guidedMode && r.grounded && r.guided
+      ? `<div style="background:var(--surface);border:1px solid var(--primary-border);border-left:4px solid var(--primary);border-radius:10px;padding:12px 14px;margin-bottom:12px"><div style="font-weight:750;color:var(--primary);font-size:13px;margin-bottom:5px">思考引导（先自己想一想，再展开参考解析）</div><div style="font-size:13px;line-height:1.7">${esc(r.guided.question)}</div><div class="muted-sm" style="margin-top:6px"><strong>提示线索：</strong>${esc(r.guided.hint)}</div></div>` : '';
+    const refBlock = `<ul class="answer-points">${(r.points || []).map(p => `<li>${E.renderInline(p)}</li>`).join('')}</ul>`;
     const body = r.remoteContent
-      ? `<div class="answer-lead">${E.renderInline(r.remoteContent).replace(/\n/g, '<br>')}</div>`
-      : (r.grounded ? `<div class="answer-lead">${E.renderInline(r.lead)}</div><ul class="answer-points">${(r.points || []).map(p => `<li>${E.renderInline(p)}</li>`).join('')}</ul><div class="note-box">${icon('info')} ${esc(r.note)}</div>` : `<div class="answer-lead"><strong>${esc(r.answerText || '当前资料不足')}</strong></div><ul class="answer-points">${(r.points || []).map(p => `<li>${E.renderInline(p)}</li>`).join('')}</ul>${r.nearest ? `<div class="flex-wrap" style="margin-top:10px"><span class="muted-sm">相关专题参考：</span>${r.nearest.map(n => `<span class="tag">${esc(n)}</span>`).join('')}</div>` : ''}`);
+      ? `${guidedBox}<div class="answer-lead">${E.renderInline(r.remoteContent).replace(/\n/g, '<br>')}</div>`
+      : (r.grounded ? (guidedBox ? `${guidedBox}<details style="margin:6px 0 10px"><summary style="cursor:pointer;font-weight:700;color:var(--primary);font-size:13px;padding:4px 0">展开查看参考解析与讲义要点</summary><div class="answer-lead" style="margin-top:10px">${E.renderInline(r.lead)}</div>${refBlock}<div class="note-box">${icon('info')} ${esc(r.note)}</div></details>` : `<div class="answer-lead">${E.renderInline(r.lead)}</div>${refBlock}<div class="note-box">${icon('info')} ${esc(r.note)}</div>`) : `<div class="answer-lead"><strong>${esc(r.answerText || '当前资料不足')}</strong></div>${refBlock}${r.nearest ? `<div class="flex-wrap" style="margin-top:10px"><span class="muted-sm">相关专题参考：</span>${r.nearest.map(n => `<span class="tag">${esc(n)}</span>`).join('')}</div>` : ''}`);
 
     return `<div class="message-row assistant">
       <div class="message-avatar">知</div>
@@ -365,6 +368,7 @@
   function renderChat(ctx, options = {}) {
     const { state } = ctx;
     document.getElementById('strictModeToggle').checked = !!state.strictMode;
+    const gt = document.getElementById('guidedModeToggle'); if (gt) gt.checked = !!state.guidedMode;
     const box = document.getElementById('chatMessages');
     const welcome = !state.chat.length ? `
       <div class="welcome-block">
