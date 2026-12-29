@@ -201,6 +201,14 @@
       return { chunk, tf, len: contentTok.length + titleTok.length * 0.35 };
     });
 
+    // 长度口径统一：d.len 与打分用的 tf 采用同一统计单位（标题、标签权重一并计入），
+    // 避免“按未加权词数算长度、却用加权词频算得分”造成长文档被过度惩罚
+    docs.forEach(d => {
+      let len = 0;
+      d.tf.forEach(tf => { len += tf; });
+      d.len = len;
+    });
+
     const df = new Map();
     docs.forEach(d => d.tf.forEach((_, term) => df.set(term, (df.get(term) || 0) + 1)));
     const N = docs.length || 1;
