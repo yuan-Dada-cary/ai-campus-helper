@@ -2,7 +2,7 @@
 
 > 《人工智能导论》课程设计原型 —— 基于检索增强与自适应测评的课程智能学习助手
 
-- **学生姓名**：袁浩永　**学号**：2026741227
+- **学生姓名**：袁浩永
 - **课程题目**：知源智学——面向《人工智能导论》的知识库溯源问答与自适应测评网站
 - **目标用户**：修读人工智能通识/导论课程的大学生，以及需要检查知识点出处的教师与助教
 
@@ -162,20 +162,8 @@ npm run eval
 
 ---
 
-## 八、上传到 GitHub 仓库（提交要求）
+## 八、源码仓库
 
-任务书要求源码上传至 GitHub 个人仓库，仓库内包含完整源代码、README（项目简介、运行环境、安装使用步骤）及关键提示词记录。
-
-在本地 `zhiyuan-ai` 文件夹打开终端执行：
-
-```bash
-git init
-git add .
-git commit -m "feat: 知源智学 AI 课程学习助手课程设计"
-git branch -M main
-# 先在 https://github.com/new 创建一个空仓库（不要勾选自动生成 README），再执行：
-git remote add origin https://github.com/你的用户名/你的仓库名.git
-git push -u origin main
-```
+本仓库（<https://github.com/yuan-Dada-cary/ai-campus-helper>）即课程设计源码仓库，包含完整源代码、README（项目简介、运行环境、安装使用步骤）与关键提示词记录，评阅入口为 `zhiyuan-ai/index.html`。
 
 > 本项目 `screenshots/` 中的桌面端截图均为 1500×1050 像素且已写入 300 DPI 元数据，可直接插入报告；完整的 Edge 浏览器 17 项端到端验收记录见 `docs/BROWSER_VERIFICATION.json` 与 `docs/TEST_REPORT.md`。
